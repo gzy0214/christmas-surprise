@@ -11,9 +11,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grand Luxury Tree - Christmas Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* 修改背景为深色渐变，不再是纯黑 */
-        body { 
+        body {
             margin: 0; 
             overflow: hidden; 
             background: radial-gradient(circle at center, #0f2027 0%, #203a43 50%, #2c5364 100%); 
@@ -32,6 +33,7 @@
             font-family: 'Cinzel', 'Times New Roman', serif; /* 和大标题同款字体 */
             text-align: center;              /* 居中对齐 */
         }
+        
 
     /* 针对手机屏幕微调 */
         @media (max-width: 768px) {
@@ -75,7 +77,7 @@
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
         /* Typography */
-        h1 { 
+        h1 {
             color: #fceea7; font-size: 56px; margin: 0; font-weight: 400; 
             letter-spacing: 6px; 
             text-shadow: 0 0 50px rgba(252, 238, 167, 0.6); 
@@ -174,6 +176,56 @@
             padding: 2px 5px;
             pointer-events: none;
         }
+        /* --- 音乐按钮样式 (开始) --- */
+        #music-btn {
+            position: absolute;
+            top: 30px;           /* 放在左上角 */
+            left: 30px;
+            width: 45px;         /* 按钮大小 */
+            height: 45px;
+            border-radius: 50%;  /* 圆形 */
+            
+            /* 磨砂黑金风格 */
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.6); /* 香槟金边框 */
+            backdrop-filter: blur(5px);
+            
+            /* 居中图标 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            cursor: pointer;
+            z-index: 100; /* 保证在最上层 */
+            transition: all 0.3s ease;
+            
+            /* 图标颜色 */
+            color: #d4af37;
+            font-size: 18px;
+            
+            /* 微微的呼吸光效 */
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+            animation: pulse-music 2s infinite;
+        }
+
+        #music-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: scale(1.1); /* 鼠标放上去放大 */
+        }
+
+        /* 呼吸动画 */
+        @keyframes pulse-music {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+        
+        /* 旋转动画 (播放时用) */
+        .rotating {
+            animation: spin-music 3s linear infinite !important;
+        }
+        @keyframes spin-music { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        /* --- 音乐按钮样式 (结束) --- */
     </style>
     
     <style>
@@ -191,6 +243,12 @@
     </script>
 </head>
 <body>
+    <audio id="bgm" loop>
+        <source src="./music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="music-btn" onclick="toggleMusic()">
+        <i class="fas fa-music"></i> </div>
 
     <div id="loader">
         <div class="spinner"></div>
@@ -962,6 +1020,34 @@
         }
 // wp/electronicminer wish you a Merry Christmas!
         init();
+        // --- 音乐控制逻辑 ---
+    window.toggleMusic = function() {
+        const audio = document.getElementById('bgm');
+        const btn = document.getElementById('music-btn');
+        const icon = btn.querySelector('i');
+
+        if (audio.paused) {
+            audio.play();
+            // 播放状态：图标变成旋转的唱片，按钮开始旋转
+            icon.className = 'fas fa-compact-disc'; 
+            btn.classList.add('rotating'); // 添加旋转动画
+            btn.style.borderColor = '#fff'; // 边框变亮
+        } else {
+            audio.pause();
+            // 暂停状态：图标变回音符，停止旋转
+            icon.className = 'fas fa-music'; 
+            btn.classList.remove('rotating'); // 移除旋转动画
+            btn.style.borderColor = 'rgba(212, 175, 55, 0.6)';
+        }
+    };
+
+    // 尝试自动播放 (为了惊喜，如果浏览器允许的话)
+    document.body.addEventListener('click', function() {
+        const audio = document.getElementById('bgm');
+        if(audio.paused) {
+            // audio.play(); // 如果你想一点击屏幕就自动放，把这行前面的 // 去掉
+        }
+    }, { once: true });
     </script>
 </body>
 
