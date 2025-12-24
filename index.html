@@ -226,6 +226,22 @@
         }
         @keyframes spin-music { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         /* --- 音乐按钮样式 (结束) --- */
+        /* --- 手机端专属优化 (让按钮变小并跑到右下角) --- */
+        @media (max-width: 768px) {
+            #music-btn {
+                top: auto !important;    /* 取消顶部定位 */
+                left: auto !important;   /* 取消左侧定位 */
+                bottom: 20px;            /* 距离底部 20px */
+                right: 20px;             /* 距离右侧 20px */
+                
+                width: 35px;             /* 变小一点 */
+                height: 35px;
+                font-size: 14px;         /* 图标也变小 */
+                
+                border-width: 1px;       /* 边框细一点 */
+                backdrop-filter: blur(2px); /* 磨砂感弱一点，省性能 */
+            }
+        }
     </style>
     
     <style>
